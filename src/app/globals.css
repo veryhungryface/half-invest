@@ -1,0 +1,41 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+  html, body {
+    height: 100%;
+    background: #0b0e11;
+    color: #e6edf3;
+  }
+  body {
+    font-family: Pretendard, Inter, system-ui, -apple-system, sans-serif;
+    font-size: 13px;
+    line-height: 1.4;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: #1f2630; border-radius: 0; }
+  ::-webkit-scrollbar-thumb:hover { background: #2a3340; }
+}
+
+@layer utilities {
+  .tnum {
+    font-feature-settings: "tnum" 1, "zero" 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .hairline {
+    border-color: #1f2630;
+  }
+  .ticker-tape {
+    animation: marquee 90s linear infinite;
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+}
